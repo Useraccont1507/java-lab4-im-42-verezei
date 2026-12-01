@@ -1,6 +1,7 @@
 plugins {
     java
     application
+    jacoco
 }
 
 group = "ua.kpi.comsys"
@@ -26,6 +27,22 @@ application {
     mainClass = "ua.kpi.comsys.vthreads.PerformanceBenchmarkMain"
 }
 
+jacoco {
+    toolVersion = libs.versions.jacoco.get()
+}
+
 tasks.test {
     useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    classDirectories.setFrom(files(classDirectories.files.map {
+        fileTree(it) { exclude("**/PerformanceBenchmarkMain*") }
+    }))
 }
