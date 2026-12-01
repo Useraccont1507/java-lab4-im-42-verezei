@@ -83,6 +83,7 @@ public class PerformanceBenchmarkMain {
             LoadRunner.run(warmupQueries, scenario.submit());
 
             System.gc();
+            THREADS.resetPeakThreadCount();
             AtomicLong heapPeak = new AtomicLong(usedHeapMb());
             ScheduledExecutorService sampler = Executors.newSingleThreadScheduledExecutor(
                     Thread.ofPlatform().daemon().name("heap-sampler").factory());
